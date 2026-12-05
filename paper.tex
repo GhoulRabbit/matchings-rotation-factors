@@ -1,0 +1,126 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\setlength{\emergencystretch}{2em}
+\raggedbottom\widowpenalty=6500\clubpenalty=6500\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\TT}{\mathbb T}\newcommand{\NN}{\mathbb N}\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Aut}{\operatorname{Aut}(X,\mu)}\newcommand{\Act}{\operatorname{Act}}
+\newcommand{\Sii}{\boldsymbol\Sigma^0_2}\newcommand{\Piii}{\boldsymbol\Pi^0_3}
+\hypersetup{pdftitle={Measurable matchings on paths and the complexity of rotation factors},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Measurable matchings on paths and the complexity of rotation factors\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+For an aperiodic probability-preserving automorphism, the existence of a measurable perfect matching in the graph joining consecutive orbit points is $\Piii$-complete. On ergodic inputs it is $\Sii$-complete. The result holds for tilings by any fixed length $k\ge2$, and gives a third-level lower bound for Thornton's measurable matching problem for Schreier graphs. We quantify the largest invariant region admitting a tiling. More generally, for actions of any countable group, admitting a prescribed compact metrizable abelian rotation factor is $\Piii$. This bound is attained already among ergodic translations on one fixed compact connected abelian group, with a single infinite-dimensional torus rotation as target. The proof combines a projection formula for the support of eigenfunctions with a continuous encoding by rotations.
+
+\section{A path with two choices}
+A bi-infinite path has exactly two perfect matchings. An automorphism $T$ of a standard atomless probability space $(X,\mu)$ produces many such paths, joining $x$ to $Tx$ on each aperiodic orbit. Each path individually poses no difficulty. Choosing the parity of the matching measurably across the paths is the issue. Thornton asks whether measurable perfect matchability of the Schreier graph of an action of the countably generated free group is complete analytic \cite[Problem 42]{thornton}. We determine the exact Borel complexity on the closed family in which every free generator acts by the same automorphism, restricted when convenient to aperiodic inputs.
+
+Give $\Aut$ the weak topology, convergence in measure on every measurable set under images and inverse images. Transformations, partitions, matchings and maps are taken modulo null sets. For $k\ge2$ write $\mathcal T_k$ for the automorphisms admitting a measurable $A$ for which
+\[
+ A,TA,\ldots,T^{k-1}A\quad\text{partition }X,\qquad T^kA=A.
+\]
+Thus the orbits can be tiled by $k$ consecutive points. In particular on the aperiodic part a measurable perfect matching yields the base $A$ of the vertices matched to their successors; conversely pair each $x\in A$ with $Tx$ for $k=2$. Let $m_k(T)$ be the supremum of the measures of invariant measurable regions on which such a tiling exists. This records exact tilings on an invariant region. Arbitrary disjoint finite towers can cover a larger measure without tiling any entire component.
+
+We use continuous reductions from zero-dimensional Polish spaces. An $F_\sigma$ set is a countable union of closed sets ($\Sii$); a $\Piii$ set is a countable intersection of $F_\sigma$ sets. Completeness means that all sets in the indicated pointclass continuously reduce to the one in question.
+
+\begin{theorem}\label{tiling}
+For each $k\ge2$, $\mathcal T_k$ is $\Piii$-complete, even on aperiodic automorphisms of pure point spectrum. On the Polish space of ergodic automorphisms it is $\Sii$-complete. More precisely $\{m_k>r\}$ is $\Sii$-complete for $0\le r<1$, and $\{m_k\ge r\}$ is $\Piii$-complete for $0<r\le1$. The supremum defining $m_k$ is attained.
+\end{theorem}
+
+\begin{theorem}\label{factor}
+Let a countable group $G$ act on a compact metrizable abelian group $K$ by translations through a fixed dense homomorphism $\tau:G\to K$, with Haar probability measure. In $\Act(G,X,\mu)$, admitting this rotation as a measurable factor is a $\Piii$ property. On ergodic inputs it is $\Sii$ if the discrete character group $\widehat K$ is finitely generated.
+
+There is a fixed ergodic rotation of $\TT^{\NN}$ for which the factor test is $\Piii$-complete even on ergodic translations by a single transformation of a fixed compact connected abelian source group.
+\end{theorem}
+
+The classical spectral description of compact abelian rotations goes back to Halmos and von Neumann; see \cite{hvn,ga}. Our question concerns the parameter set of all source actions admitting a fixed target. The upper bound applies to arbitrary source actions, including those without pure point spectrum.
+
+\section{How much of an action carries a character?}
+Let $a\in\Act(G,X,\mu)$ and fix a homomorphism $\lambda:G\to\TT$, written multiplicatively in this section. On complex $L^2(X,\mu)$ set $U_g^a f(x)=f(a(g)x)$ and let $P_\lambda^a$ be orthogonal projection onto the subspace $U_g^a f=\lambda(g)f$ for all $g$. Each $U_g^a$ and its adjoint depend strongly continuously on $a$, first on indicators by the weak topology, then on $L^2$ by approximation.
+
+\begin{lemma}\label{projection}
+For fixed $f\in L^2$, $a\mapsto\|P_\lambda^a f\|_2$ is upper semicontinuous. The maximal invariant region supporting a unit-modulus $\lambda$-eigenfunction has measure
+\[
+ m_\lambda(a)=\sup_j\|P_\lambda^a f_j\|_2^2,
+\]
+where $(f_j)$ is any countable $L^2$-dense subset of $\{f:|f|\le1\}$. It follows that $\{m_\lambda>r\}$ is $F_\sigma$.
+\end{lemma}
+\begin{proof}
+The orthogonal complement of the joint eigenspace is the closed span of the ranges of $(U_g^a-\lambda(g)I)^*$. The norm of the projected vector is the distance from $f$ to that span. Equivalently it is the infimum of distances to finite sums of the form $\sum_i (U_{g_i}^a-\lambda(g_i)I)^* h_i$. Each such distance is continuous in $a$, giving upper semicontinuity.
+
+If $|f|\le1$ then $|P_\lambda^a f|\le1$. Indeed the closed convex hull of the twisted orbit $\{\overline{\lambda(g)}U_g^a f:g\in G\}$ lies in that pointwise unit ball. Its unique point of minimal Hilbert norm is fixed by all the twisted operators. All points of the hull have the same orthogonal projection, so its minimal point is the projection. This uses no amenability of $G$.
+
+Take the union $B$ of the nonzero supports of $P_\lambda^a f_j$. These supports are invariant modulo null sets, and the projected $f_j$ span a dense subspace of the eigenspace. Every eigenfunction vanishes off $B$. On each successive new piece of the union normalize the corresponding projection to modulus one, obtaining a single eigenfunction of modulus $\mathbf1_B$. Approximate this function by the $f_j$ and use contractivity of the projection to obtain equality in the formula. Finally the strict superlevel set of each displayed upper semicontinuous norm is $F_\sigma$, and a countable union gives the claim.
+\end{proof}
+
+For $G=\ZZ$ and $\lambda(1)=\zeta=e^{2\pi i/k}$, a base of a $k$-tiling gives the eigenfunction taking value $\zeta^j$ on $T^jA$. Conversely, if $h$ has modulus one on an invariant region and transforms by $\zeta$, its $k$th power is invariant there. Divide $h$ by a fixed Borel $k$th root of $h^k$. The function now takes $k$th roots of unity as values, whose level sets give the desired base. Hence $m_k=m_\lambda$. In particular $m_k=1$ means a conull tiling. Lemma~\ref{projection} gives the stated upper bounds; on ergodic inputs positive support has measure one, so a single strict superlevel test suffices.
+
+\section{Lower bounds on paths}
+We recall a useful elementary completeness test. If $D$ is a dense meager $F_\sigma$ subset of a nonempty perfect Polish space $Y$, then $D$ is $\Sii$-complete. To see the lower bound, write $D=\bigcup_j F_j$ for increasing closed nowhere dense sets. Encode the successive positions of ones of a binary sequence in nested balls. A finite list $s$ of positions has a center $y_s\in D$ in the current ball. Choose the child balls, with closures inside that ball and avoiding $F_{|s|}$, to shrink towards $y_s$ as the next position tends to infinity. Choose centers in $D$ by density, with diameters at most $2^{-|s|-1}$ and using a complete compatible metric. A sequence with finitely many ones maps to its last center. An infinite list maps to a limit outside every $F_j$. This gives a continuous reduction of $\mathrm{FIN}$, the sequences with finitely many ones. We use the standard facts that $\mathrm{FIN}$ is $\Sii$-complete and $\mathrm{FIN}^{\NN}$ is $\Piii$-complete \cite{cdst}; the latter also follows by reducing the countably many $F_\sigma$ conditions separately.
+
+Fix an irrational $\alpha$ and on $\TT^2=(\mathbb R/\ZZ)^2$ consider translation $T_t$ by $(\alpha,t)$. It is aperiodic for every $t$. Fourier characters show that
+\[
+ m_k(T_t)=\mathbf1_{D_k}(t),\qquad
+ D_k=\{t:\exists u,v\in\ZZ,\ u\alpha+v t=1/k\pmod1\}.
+\]
+Indeed a nonzero eigenfunction has a nonzero Fourier coefficient at a character with that eigenvalue, and this character has modulus one everywhere. Since $k\ge2$, the displayed equation has no solutions with $v=0$. Thus $D_k$ is countable, and it is dense already from $u=0$ and varying positive $v$. The map $t\mapsto T_t$ is weakly continuous.
+
+Place the translations $T_{t_j}$ on fixed disjoint standard atomless pieces of masses $2^{-j-1}$, $j\ge0$, and take their disjoint sum. The map from the sequence $(t_j)$ to the resulting automorphism is continuous by the uniform bound on the measure of the tail. The maximal tiled mass is the weighted sum of $\mathbf1_{D_k}(t_j)$. Attaining mass one therefore tests $D_k^{\NN}$. For a threshold $r\in(0,1)$ place this construction on mass $r$ and a fixed irrational circle rotation with no $k$-cycle factor on the rest. Attaining at least $r$ again tests all the coordinates. A single torus translation proves hardness for the strict superlevel tests at every $r<1$. All these examples are aperiodic and have pure point spectrum.
+
+In the ergodic subspace the tiling property is dense: the translation by $(\alpha,1)$ on $\TT\times\ZZ/k\ZZ$ is ergodic, aperiodic and has that factor, and the conjugacy class of an aperiodic automorphism is weakly dense. Weak mixing is residual and excludes a nontrivial finite-order eigenvalue. These classical genericity facts, and Polishness of the ergodic subspace, are recalled in \cite{ga}. The dense meager $F_\sigma$ test above proves the remaining hardness claim of Theorem~\ref{tiling}.
+
+\begin{corollary}
+The set from Thornton's Problem 42 is $\Piii$-hard. On the aperiodic diagonal subfamily of free-group actions given by $s_i\mapsto T$ on every free generator, its exact relative Borel complexity is $\Piii$-complete.
+\end{corollary}
+\begin{proof}
+The assignment is continuous in the product action topology. Its undirected simple Schreier graph has exactly the edges $\{x,Tx\}$. Thus the perfect-matching test is $\mathcal T_2$ there. Theorem~\ref{tiling} applies. This gives a lower bound for the full problem; its proposed analytic completeness is a separate question.
+\end{proof}
+
+\section{Putting eigenfunctions together}
+Use additive notation for $K$ and its countable discrete dual $D=\widehat K$. A factor map to $K$ pulls each $\chi\in D$ back to a measurable unit-modulus eigenfunction for $\chi\circ\tau$. Conversely assume $m_{\chi\circ\tau}(a)=1$ for all $\chi$. To reconstruct a point of $K$ the choices of eigenfunctions must respect multiplication.
+
+In the group of measurable circle-valued functions modulo null sets, choose lifts inductively on the increasing sequence of subgroups generated by an enumeration of $D$. Suppose that $h_d$ have been chosen homomorphically on a subgroup $D_0$, and a new element is $e$. Choose a unit eigenfunction $u$ for $e\circ\tau$. If no positive multiple of $e$ is in $D_0$, this choice extends freely. Otherwise let $l$ be the least positive integer with $le\in D_0$. The quotient $h_{le}/u^l$ is invariant and has a measurable invariant $l$th root by a Borel branch on the circle. Multiply $u$ by that root. Its $l$th power is now $h_{le}$, which gives a well-defined homomorphic extension on $D_0+\ZZ e$. Iteration constructs all $h_d$.
+
+Remove a common invariant null set where a character identity or an equivariance identity fails; both groups involved are countable. For the remaining $x$, $d\mapsto h_d(x)$ is an element of $\widehat D=K$ by Pontryagin duality. This map is measurable by its countably many coordinates. The pushforward measure is invariant under $\tau(G)$, hence under $K$ by density and continuity on continuous test functions. It is Haar measure. Therefore the factor condition is exactly
+\[
+ \bigcap_{\chi\in D}\{a:m_{\chi\circ\tau}(a)=1\}.
+\]
+This is $\Piii$. On ergodic inputs it suffices to test positive support for each member of any generating set of $D$: products and conjugates supply the remaining eigenfunctions. For finitely generated $D$ this is a finite intersection of $F_\sigma$ sets.
+
+\section{A fixed infinite torus target}
+To make countably many independent tests in a single ergodic translation we need a dense countable exceptional set in a thin parameter space. Let
+\[
+ C=\left\{1+\sum_{j=2}^\infty b_j2^{-j!}:b_j\in\{0,1\}\right\}.
+\]
+This is a perfect compact subset of $(0,\infty)$ and $C\cap\QQ$ is countable and dense, since finite digit strings give rational points. It has upper box dimension zero. At a scale $2^{-r}$ with $j!\le r<(j+1)!$, fixing the digits up to $j+1$ leaves a tail smaller than the scale; $2^{j+O(1)}$ intervals cover $C$. The same argument applies to every finite power.
+
+Put $F=\QQ(C)\subset\mathbb R$. Every finite-dimensional $F$-linear subspace of $\mathbb R$ has Lebesgue measure zero. Indeed it is a countable union of images of finite powers of $C$ under finite linear combinations of rational expressions with fixed real coefficients. Restrict each denominator to have absolute value at least $1/n$, then take the union over $n$. These maps are Lipschitz on the resulting bounded pieces by the polynomial difference identity and the bounds on their denominators. Their images have Hausdorff dimension zero. Recursively choose $\theta_0,\theta_1,\ldots$ so that $1,\theta_0,\theta_1,\ldots$ are linearly independent over $F$. Fix the target translation by $(\theta_i)_i$ on $\TT^{\NN}$; independence implies it is ergodic.
+
+The source group is $S=(\widehat{\QQ_{\rm disc}})^{\NN}$, a compact connected metrizable group with character group $\bigoplus_i\QQ$. For each $t=(t_i)\in C^{\NN}$ translate $S$ by the element whose $i$th coordinate is the character
+\[
+ q\longmapsto \exp(2\pi i q t_i\theta_i)\qquad(q\in\QQ).
+\]
+The family is continuous in the group parameter and hence in the weak topology on transformations of its Haar space. Its eigenvalues are exactly
+$\exp(2\pi i\sum_i q_i t_i\theta_i)$ for finitely supported rational vectors $(q_i)$, by the Fourier character basis. Independence over $F$ implies that every nonzero such vector gives an eigenvalue different from one. All source translations are ergodic.
+
+If the target is a factor, each $\exp(2\pi i\theta_i)$ is a source eigenvalue. The relation
+\[
+ \theta_i-\sum_j q_j t_j\theta_j\in\ZZ
+\]
+forces $q_i t_i=1$ and $q_j=0$ for $j\ne i$ by independence over $F$. Hence $t_i$ must be rational for every $i$. Conversely if every $t_i$ is rational, evaluate the $i$th source character at $1/t_i$ to obtain the $i$th circle coordinate of the required factor. The resulting homomorphism is onto since each coordinate evaluation is onto, or equivalently because its image is compact and contains a dense target orbit after translation. Thus the factor test on this family is precisely $(C\cap\QQ)^{\NN}$. This set is $\Piii$-complete by the dense-countable test above. Identifying the source Haar space once with $(X,\mu)$ completes Theorem~\ref{factor}.
+
+\noindent\textbf{Acknowledgment.} I initiated this investigation of published questions in mathematical logic. Astra, an OpenAI system, developed the spectral support argument and the rotation constructions and assisted in writing this paper.
+\begin{thebibliography}{9}
+\bibitem{thornton} R.~Thornton, Problem 42 in \emph{Open Problems in Computability Theory and Descriptive Set Theory} (2025). \href{https://arxiv.org/pdf/2507.03972#page=13}{Original problem}.
+\bibitem{ga} A.~S.~Kechris, \emph{Global Aspects of Ergodic Group Actions}, Mathematical Surveys and Monographs 160, AMS, 2010. \href{https://doi.org/10.1090/surv/160}{Book}.
+\bibitem{hvn} P.~R.~Halmos and J.~von Neumann, \emph{Operator methods in classical mechanics, II}, Ann.\ of Math.\ \textbf{43} (1942), 332--350. \href{https://doi.org/10.2307/1968872}{Journal article}.
+\bibitem{cdst} A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995. \href{https://doi.org/10.1007/978-1-4612-4190-4}{Book}.
+\end{thebibliography}
+\end{document}
