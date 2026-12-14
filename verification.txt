@@ -1,0 +1,10 @@
+Python 3.12.14 on win32.
+Command: python verify.py
+SHA-256: 55fe70008ae70d213b9138522c71d835fcd4147f23f778d3c56121920d058d0d
+Reflected bijections and old-digit error checks: 6468
+Port subsets: 262654 with a unique completion: 54
+Guard and permutation checks: 6 activation patterns, 226 vertices each
+Slot cases: 96 parity lengths: 0-9, row depths: 0-11
+Priority-marker probabilities: 25
+All finite checks passed.
+Exit status 0.

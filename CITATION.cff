@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite this preprint when referring to the result."
 type: generic
-title: "Measurable matchings on paths and the complexity of rotation factors"
+title: "Measurable perfect matchings in Schreier graphs of free groups"
 authors:
   - family-names: "Nie"
     given-names: "Zirun"
-version: "1.0"
-date-released: "2026-12-06"
+version: "2.0"
+date-released: "2026-12-13"
 url: "https://ghoulrabbit.github.io/matchings-rotation-factors/"
 repository-code: "https://github.com/GhoulRabbit/matchings-rotation-factors"

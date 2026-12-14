@@ -1,46 +1,425 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
-\usepackage[hidelinks]{hyperref}
-\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\setlength{\emergencystretch}{2em}
-\raggedbottom\widowpenalty=6500\clubpenalty=6500\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
-\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\TT}{\mathbb T}\newcommand{\NN}{\mathbb N}\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
 \newcommand{\Aut}{\operatorname{Aut}(X,\mu)}\newcommand{\Act}{\operatorname{Act}}
-\newcommand{\Sii}{\boldsymbol\Sigma^0_2}\newcommand{\Piii}{\boldsymbol\Pi^0_3}
-\hypersetup{pdftitle={Measurable matchings on paths and the complexity of rotation factors},pdfauthor={Zirun Nie},pdflang={en}}
+\newcommand{\Sii}{\symbf{\Sigma}^0_2}\newcommand{\Piii}{\symbf{\Pi}^0_3}
+\newcommand{\anal}{\symbf{\Sigma}^1_1}
+\newcommand{\cM}{\mathcal M}\newcommand{\tr}{\mathsf{Tr}}\newcommand{\calC}{\mathcal C}
+\newcommand{\off}{\mathsf O}\newcommand{\en}{\mathsf E}\newcommand{\wt}{\mathsf W}
+\newcommand{\one}{\mathbf1}\newcommand{\dd}{\mathrm d}
+\newcommand{\bits}{2^{\NN}}
+\newcommand{\act}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\hypersetup{pdftitle={Measurable perfect matchings in Schreier graphs of free groups},pdfauthor={Zirun Nie},pdflang={en}}
+\newcommand{\Fac}{\operatorname{Fac}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calB}{\mathcal B}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Measurable matchings on paths and the complexity of rotation factors\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+{\fontsize{19bp}{23bp}\selectfont\bfseries Measurable perfect matchings in Schreier graphs\\of free groups\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+13 December 2026 \quad Version 2 \quad First posted 6 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-For an aperiodic probability-preserving automorphism, the existence of a measurable perfect matching in the graph joining consecutive orbit points is $\Piii$-complete. On ergodic inputs it is $\Sii$-complete. The result holds for tilings by any fixed length $k\ge2$, and gives a third-level lower bound for Thornton's measurable matching problem for Schreier graphs. We quantify the largest invariant region admitting a tiling. More generally, for actions of any countable group, admitting a prescribed compact metrizable abelian rotation factor is $\Piii$. This bound is attained already among ergodic translations on one fixed compact connected abelian group, with a single infinite-dimensional torus rotation as target. The proof combines a projection formula for the support of eigenfunctions with a continuous encoding by rotations.
+For a free group of rank $2\le d\le\infty$, every zero-dimensional Polish space occurs as the space of measurable perfect matchings of an essentially free ergodic probability-preserving action. These actions can be chosen continuously from trees by varying one generator. In particular, existence of a matching is complete analytic. This answers two questions of Riley Thornton. We construct a lift in which the incidence equation forces each edge indicator to use only a prescribed part of the available information. If relations are allowed, degree three suffices for completeness, even with a common orbit relation and a uniform spectral gap. At degree two the test is Borel. For actions of countably infinite amenable groups we also classify the complexity of admitting a fixed compact homogeneous factor. On ergodic inputs the dividing line is the Lie property of the effective compact group.
 
-\section{A path with two choices}
-A bi-infinite path has exactly two perfect matchings. An automorphism $T$ of a standard atomless probability space $(X,\mu)$ produces many such paths, joining $x$ to $Tx$ on each aperiodic orbit. Each path individually poses no difficulty. Choosing the parity of the matching measurably across the paths is the issue. Thornton asks whether measurable perfect matchability of the Schreier graph of an action of the countably generated free group is complete analytic \cite[Problem 42]{thornton}. We determine the exact Borel complexity on the closed family in which every free generator acts by the same automorphism, restricted when convenient to aperiodic inputs.
+\section{Two questions about the same tree}
 
-Give $\Aut$ the weak topology, convergence in measure on every measurable set under images and inverse images. Transformations, partitions, matchings and maps are taken modulo null sets. For $k\ge2$ write $\mathcal T_k$ for the automorphisms admitting a measurable $A$ for which
+Consider a probability space partitioned into copies of the four-regular tree. Give the edges the labels and directions of the Cayley graph of the free group on two generators. At each vertex there is one incoming and one outgoing edge of each label. All these local pictures agree. How much freedom is there in the space of measurable perfect matchings?
+
+Even its emptiness is hard to decide. More precisely, one may prescribe the entire space of matchings by giving a tree on the natural numbers. Take, for instance, a tree consisting of a root with a chain of length $n$ attached for every $n\ge1$. There will be no matching. Extending just one chain to an infinite ray will give exactly one. With arbitrary branching, the topology of the branch space will be preserved as well.
+
+Let $(X,\mu)$ be a standard atomless probability space. Write $\act_d$ for the space of probability-measure-preserving (pmp) actions of the free group $F_d$, with $1\le d\le\infty$ and $\infty$ denoting countable rank. We identify an action with its list of generators in $\Aut$, given the product of the weak topologies. In this topology $T_n\to T$ if $\mu(T_n D\triangle TD)\to0$ for every measurable $D$. A stronger metric on a single generator is
+\[
+ d_u(S,T)=\mu\{x:Sx\ne Tx\}.
+\]
+We work modulo null sets. The simple Schreier graph joins a point to its distinct images under the generators and their inverses. A measurable perfect matching is a measurable involution sending almost every point to a neighbor. Such an involution preserves measure by partitioning its domain according to the move used. Write $\cM(a)$ for the space of matchings of $a$ under $d_u$.
+
+Thornton asks in \cite[Problem 42]{thornton} whether $\{a\in\act_\infty:\cM(a)\ne\varnothing\}$ is complete analytic. He also asks, in \cite[Question 5.1]{kt}, whether an essentially free action of $F_d$ can lack a measurable perfect matching. The second question fixes the abstract graph of almost every component. For comparison, the Bernoulli shift of $F_d$, $2\le d<\infty$, admits such a matching by Lyons and Nazarov \cite{ln}.
+
+Let $\tr$ be the compact space of prefix-closed subsets of $\NN^{<\NN}$ containing the empty word, with the topology of coordinatewise convergence. Write $[T]\subseteq\NN^{\NN}$ for the infinite branches of $T$.
+
+\begin{theorem}\label{main}
+For each $2\le d\le\infty$ there is a continuous injection $T\mapsto a_T$ of $\tr$ into the essentially free ergodic actions in $\act_d$ such that
+\[
+                       \cM(a_T)\ \cong\ [T]
+\]
+by a homeomorphism. Only the second generator varies, continuously even in $d_u$. The homeomorphisms give a homeomorphism of the corresponding spaces of pairs over $\tr$.
+\end{theorem}
+
+\begin{corollary}\label{complete}
+For $2\le d\le\infty$ measurable perfect matchability is $\anal$-complete. Hardness holds on a compact family of essentially free ergodic actions. Every zero-dimensional Polish space, including the empty space, occurs as $\cM(a)$ on that family.
+\end{corollary}
+
+In a different direction one can lower the maximum degree from four to three. The actions in this next statement have relations.
+
+\begin{theorem}\label{threshold}
+There is a family as in Theorem~\ref{main} for $d=2$ with essential freeness replaced by the following properties. Both generators have finite order and no fixed points. The simple graph has degrees two and three, the orbit relation is fixed, and the actions have a common positive spectral gap. For simple Schreier graphs of maximum degree at most two, measurable perfect matchability is Borel, even for countably many generators.
+\end{theorem}
+
+The two sides of this threshold involve different kinds of choices. On a line, specifying the status of one edge determines every other edge. We can therefore look for a sign with prescribed symmetries in a Hilbert space. With more neighbors the main difficulty is to prevent choices from varying independently on small measurable pieces. For example, an infinite sequence of decisions to wait will have to be excluded without putting any finite bound on the number of waits. We make such a sequence require a measurable parity of infinitely many independent fair bits.
+
+The construction builds on Kun's method of eliminating circulations by potentials \cite{kun} and the selective version of Kun and Tóth \cite[Section 3.1]{kt}. Their Theorems 1.3 and 1.4 control the circulations of a free-group action and the perfect matchings of an action generated by involutions, respectively. They point out a difficulty with applying the circulation method to the second question above. A measurable bipartition of a free action would itself give a matching along any generator. We use a different test at each stage, sometimes taking the sum of a potential at the two ends of an edge. This permits us to prescribe a separate measurable factor for each choice, with no bipartition. Section~\ref{sec:lift} gives the construction and answers Question 5.1 already with a one-point input.
+
+
+The character test on lines also suggests a separate question. How difficult is it to decide whether an action admits a prescribed compact factor? A $k$-tiling tests for a single cyclic factor. We compute the exact Borel levels for this case in Sections~\ref{sec:paths}--\ref{sec:pathlower}. Theorem~\ref{factor} treats general compact homogeneous targets. In particular, for any nontrivial ergodic compact rotation of the integers the test on ergodic inputs is $F_\sigma$-complete for Lie targets and $\Piii$-complete otherwise.
+\section{Prescribing the information available to an edge}\label{sec:lift}
+
+Orient the edges according to their generators $F_i$. If $p_i(y)$ indicates the use of the edge from $y$ to $F_i y$, the matching equation on a free action is
+\begin{equation}\label{eq:match}
+       \sum_i\big(p_i(y)+p_i(F_i^{-1}y)\big)=1,\qquad p_i\in\{0,1\}.
+\end{equation}
+Multiplying by a mean-zero function $h$ and integrating gives
+\[
+             \sum_i\int p_i(y)\big(h(F_i y)+h(y)\big)\,\dd\mu(y)=0.
+\]
+Suppose that on one generator we could approximate $\one_A-\one_B$ by the expression in parentheses while keeping it small on all other generators. The chosen edge would then have the same frequency on $A$ and $B$. We shall arrange this for every pair of cells differing only in the information we want to hide.
+
+\subsection{The incidence equations}
+
+Let $(Z,\nu)$ be a standard probability space, possibly a single point. For each member $i$ of a finite or countable nonempty index set $I$, fix a pmp automorphism $S_i$ of $Z$. Partition its source into countably many measurable blocks $D$ of positive measure. On each block give the normalized space product coordinates
+\[
+                     D=V_D\times U_D .
+\]
+Each coordinate space is either a point or the space $\bits$ of independent fair bits. We suppress the dependence of the partition on $i$. A function on $Z$ is \emph{visible for $i$} if it depends on $D$ and the $V_D$ coordinate alone. Write $\cP_i$ for this $\sigma$-field. The image of $\cP_i$ under $S_i$ need not be visible for any other index.
+
+\begin{theorem}\label{incidence}
+On $Y=Z\times\Omega$, with $\Omega$ a standard atomless probability space and $\pi:Y\to Z$ the projection, there are pmp automorphisms $F_i$ generating an essentially free action with the following properties.
+\begin{enumerate}
+\item For $E\in\cP_i$ we have $F_i(\pi^{-1}E)=\pi^{-1}(S_i E)$.
+\item Fix $\epsilon\in\{-1,1\}$. Suppose real functions $p_i$ on $Y$ satisfy $\sum_i\|p_i\|_1<\infty$, $\sup_i\|p_i\|_2<\infty$ and
+\begin{equation}\label{eq:lin}
+          \sum_i(p_i\circ F_i^{-1}+\epsilon p_i)=g\circ\pi
+          \quad\text{for some }g\in L^1(Z).
+\end{equation}
+Then $p_i=f_i\circ\pi$ with $f_i$ visible for $i$, for every $i$.
+\end{enumerate}
+Consequently the solutions are exactly the pullbacks of the visible solutions of the same equation for the $S_i$ on $Z$.
+\end{theorem}
+
+The last assertion follows by applying part~1 to the level sets of $f_i$. In particular the maps need respect only the specified information. Requiring $F_i$ to project to $S_i$ on \emph{all} base sets would make part~2 fail whenever an unwanted solution already exists on the base.
+
+\subsection{A reflected interval}
+
+Consider a test $\beta=\one_A-\one_B$ on a probability space, where a measure-preserving involution $\tau$ exchanges the disjoint sets $A,B$ and fixes their complement. Adjoin a uniform digit $j$ in $J=\{0,\ldots,N-1\}$. We want the centered height $h(j)=j-(N-1)/2$ to satisfy
+\[
+                 h(j')+\epsilon h(j)=\beta(z).
+\]
+For the ordinary difference take $r(j)=j$ and for the sum take $r(j)=N-1-j$. In either case $j'=r(j)+\beta(z)$ works until it leaves $J$. Reduction modulo $N$ would introduce an error of size $N$ on a set of order $1/N$, spoiling even the $L^1$ estimate.
+
+Instead, for a given old automorphism $P$ use
+\begin{equation}\label{box}
+ (z,j)\longmapsto
+ \begin{cases}
+ (Pz,r(j)+\beta(z)),&r(j)+\beta(z)\in J,\\
+ (P\tau z,r(j)),&\text{otherwise}.
+ \end{cases}
+\end{equation}
+To see that this is a pmp bijection, first permute the input digits by $r$ and leave $P$ to the end. For each pair $a\in A$, $b=\tau a$, the two columns form one cycle
+\[
+ (a,0),\ldots,(a,N-1), (b,N-1),\ldots,(b,0).
+\]
+On the two turns the height error has absolute value one. The probability of a turn is $(\mu(A)+\mu(B))/N$, at most $1/N$. Only on these turns do we change the old output, and the same bound holds for the inverse.
+
+\subsection{The limit maps}
+
+Put $N_1=4$, $N_{n+1}=N_n^3$ and $\Omega=\prod_{n\ge1}J_n$, where $J_n=\{0,\ldots,N_n-1\}$ has uniform probability. All product measures below are independent. At level zero use the maps $S_i$. At level $n$ apply \eqref{box} to one index $i$, taking $P$ to be its map at level $n-1$. At every other index use the same $r$ and $\beta=0$.
+
+Here are the tests to schedule. Choose an index, one of its blocks $D$, a sign, a cylinder $C$ of $V_D$, and a resolution $k$. In $U_D\times\Omega$ take two distinct cells $A,B$ specifying the first $k$ hidden bits, when present, and the first $k$ digits. On $D\times\Omega$ put
+\[
+                \beta=\one_C(v)(\one_A-\one_B),
+\]
+and extend by zero. The involution exchanges the two prescribed prefixes over $C$, leaving the remaining coordinates fixed. Every test occurs at arbitrarily large levels $n>k$. In particular, its $\tau$ involves only old coordinates and preserves every visible set for that index. We can reserve any number of extra levels with zero test.
+
+Extend each finite-stage map to $Y$ by the identity on the remaining digits. For a fixed initial segment, including the entire $Z$ coordinate, the probability that a later step changes the output on that segment is at most $1/N_n$ at step $n$. The same holds for the inverse. By summability, almost every input has eventually constant output in each initial segment, in both directions. The limit maps preserve measure, first by testing sets on finite segments and then by the monotone class theorem. They are inverse to one another modulo null sets. Indeed, composition on $L^2$ by the finite-stage maps converges strongly to composition by the limit, first on bounded functions of finite segments and then by density. The inverse operators converge strongly as well. Their products in either order are the identity, so the limit operators are inverses. A countable separating family gives the assertion for maps. Denote the resulting forward maps by $F_i$. Since each turn preserves the visible source sets, part~1 of Theorem~\ref{incidence} holds at every stage and passes to the limit.
+
+\subsection{Testing a single coefficient}
+
+Let $h_n$ be the centered $n$th digit on $Y$. At a level testing $(i,\epsilon,\beta)$ put $\beta_i=\beta$ and $\beta_j=0$ for $j\ne i$. Denote by $\sigma$ the product probability on $Y$. The estimate we need is
+\begin{equation}\label{eq:err}
+  \sum_{j\in I}\| h_n\circ F_j+\epsilon h_n-\beta_j\|_{L^2(\sigma)}
+   \ \le\ N_n^{-1/2}+N_n\sum_{m>n}N_m^{-1/2}
+   \ \longrightarrow\ 0 .
+\end{equation}
+At stage $n$ this is the bound on the turns in \eqref{box}. At step $m>n$ only one generator can change its $n$th output digit. This change is bounded by $N_n$ and supported on a set of measure at most $1/N_m$. The triangle inequality gives the estimate at any finite stage, and Fatou's lemma passes it to the limit. Since $N_{n+1}=N_n^3$, the tail on the right after multiplication by $N_n$ is at most $2N_n^{-1/2}$. It matters for countable rank that we sum the errors over the generators \emph{before} taking the limit.
+
+Multiply \eqref{eq:lin} by $h_n$ and integrate. The right side has integral zero by independence. Since $h_n$ is bounded for each $n$, the sum may be integrated termwise. Thus
+\[
+                  \sum_j\int p_j(h_n\circ F_j+\epsilon h_n)\,\dd\sigma=0 .
+\]
+Take $n$ along the repetitions of the same test. Cauchy--Schwarz and \eqref{eq:err} give $\int p_i\beta\,\dd\sigma=0$. On the chosen block the integrals over $C\times A$ and $C\times B$ are therefore equal. The cells at a given resolution have equal probability. Summing over them shows that the integral on $C\times A$ equals that of the function obtained by averaging $p_i$ over all of $U_D\times\Omega$ at each $v$. These rectangles generate the product $\sigma$-field, proving part~2.
+
+\subsection{Why the action is free}
+
+The difference tests already rule out every finite cycle. For a word in the generators and their inverses, sum the edge differences $h_n(F_j y)-h_n(y)$ along the walk it defines, using a minus sign for a backward step and evaluating at the source of the forward edge in both cases. On the fixed set of the word the sum is zero. Every evaluation point is obtained from the starting point by a pmp transformation. Hence \eqref{eq:err} for $\epsilon=-1$ implies that the same signed sum of the $\beta_j$ is zero almost everywhere on the fixed set. There are only countably many words and tests.
+
+Work on a common invariant conull set. If a nonempty reduced word closes up anywhere, choose a shortest such return, allowing the initial vertex to vary. Its intermediate vertices are distinct and different from the initial one. The first labelled directed edge occurs just once, even allowing reverse traversal. In length two a second traversal of that same edge would cancel the first letter. Now choose a test for its label on its source block, with value one at that source and zero at the sources of all other occurrences of this label in the walk. Indeed, the visible cylinders together with the hidden cells separate the finitely many distinct sources, and a sufficiently fine hidden partition always has a spare cell for the negative term. We obtain a signed sum of $1$ or $-1$, a contradiction. This proves Theorem~\ref{incidence}.
+
+\begin{corollary}\label{point}
+For every $1\le d\le\infty$ there is an essentially free pmp action of $F_d$ in which every generator is ergodic and every measurable spanning subgraph of constant finite degree is a union of finitely many generator classes, modulo null sets. In particular the graph has no measurable perfect matching.
+\end{corollary}
+\begin{proof}
+Start with a point. Apply the plus sign to the indicators of the forward edges of the subgraph. The sum of their $L^1$ norms is half the prescribed degree, by integration. Each indicator is constant. Thus each chosen label contributes exactly two to the degree. For each generator separately, use the minus sign with the indicator of a set invariant under that generator and zeros elsewhere.
+\end{proof}
+
+For constant degree $b$ one can avoid the use of $L^2$ in testing a coefficient. Let $W_n$ be the event that digit $n$ is at one of the two endpoints and put $V_n=\bigcup_{m>n}W_m$. The absolute error for \emph{every} index at level $n$ is at most
+\[
+                  \one_{W_n}+3N_n\one_{V_n}.
+\]
+Indeed a later turn needs an endpoint digit, and off $V_n$ only the stage-$n$ error remains. This common bound has mean at most $14/N_n$, using $\sum_{m>n}1/N_m\le 2/N_n^3$. Since $\sum_i p_i\le b$, the integrated error for any finite partial sum is at most $14b/N_n$. This is the estimate used in the formal proof.
+
+In finite rank this same example has only the constant coefficient fields among square-integrable circulations, by the minus sign. The two restrictions hold on the very same treeing.
+
+\begin{remark}\label{local}
+We will use the construction for a family of block partitions. At a given level the index, the sign and the digit size can be fixed in advance. For a list of possible blocks with fixed coordinates, schedule every test on that list infinitely often. When the indicated block is absent, take the zero test with the scheduled sign. This does not change the proof. For a fixed index, if a region is a union of blocks in each of two inputs, the initial maps agree there, and all test instructions within it coincide, then the final maps agree on its full preimage. Indeed a turn replaces the source only by another point of its block. Induction in \eqref{box} gives agreement at every finite stage.
+\end{remark}
+
+\section{How to choose a natural number}\label{sec:choices}
+
+If we used finite labels at countably many sites and tested only finite patterns, the space of assignments would be compact. Its projection to the parameter space would be closed. To code arbitrary trees we need an operation that breaks compactness. Here is one using only four labels.
+
+Let $K=\bits$ with fair product probability $\lambda$, and let $\theta x=(x_1,x_2,\ldots)$ denote the shift. For every finite binary word $s$, including the empty word, choose a measurable function
+\[
+             m_s:K\longrightarrow\{\off,\en,\wt_0,\wt_1\}.
+\]
+The three statuses are off, end and wait. Both wait labels have the same status. A label is active if it is not off. Put $b(a)=\one_{\{a=\wt_1\}}$ and write $b_s(x)=b(m_s(x))$. All equalities in the rules hold almost everywhere.
+
+The word $s1$ has a unique expression
+\[
+                s1=0^{a_0}1\,0^{a_1}1\cdots 0^{a_l}1.
+\]
+For $T\in\tr$, allow $\en$ at $s$ exactly when $(a_0,\ldots,a_l)\in T$. Forbid $\off$ at the root. There are no further restrictions on the individual labels. For each $s$ impose two tests with independent $x,y\in K$,
+\begin{align}
+ \one_{\{m_s(x)\text{ waits}\}}&=\one_{\{m_{s0}(y)\text{ active}\}},\label{wait}\\
+ \one_{\{m_s(x)=\en\}}&=\one_{\{m_{s1}(y)\text{ active}\}}.\label{end}
+\end{align}
+The third test uses a single $x\in K$ and addition modulo two,
+\begin{equation}\label{par}
+ b_{s0}(\theta x)=
+ \begin{cases} b_s(x)\oplus x_0,& m_s(x)\text{ waits},\\
+                0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Let $\mathcal D(T)$ be the space of solutions modulo null sets, with convergence in measure in each row $s$.
+
+\begin{lemma}\label{code}
+The spaces of pairs $(T,m)$ with $m\in\mathcal D(T)$ and $(T,a)$ with $a\in[T]$ are homeomorphic over $\tr$.
+\end{lemma}
+\begin{proof}
+Independent indicators equal almost surely are constant almost surely. By \eqref{wait} and \eqref{end} each row has a constant status. There is a unique active ray starting at the root. A wait continues to the zero child, an end to the one child. All other rows are off.
+
+Suppose the ray waits forever after a row $s$. Put $u_i(x)=(-1)^{b_{s0^i}(x)}$. Iteration of \eqref{par} gives, for every $n$,
+\[
+              u_0(x)=(-1)^{x_0+\cdots+x_{n-1}}u_n(\theta^n x).
+\]
+Integrate against a function of the first $r$ bits and take $n=r+1$. The factor $(-1)^{x_r}$ has mean zero and is independent of all the other factors. Thus $u_0$ is orthogonal to every cylinder function, contradicting $|u_0|=1$. The ray ends a digit infinitely often and so spells a branch of $T$.
+
+Conversely, write a branch as $0^{a_0}1\,0^{a_1}1\cdots$. Use its ray, and set the bit on each wait row equal to the parity of the first $l$ bits of $x$, where $l$ is the number of successive waits from that row up to the next end. This is the unique choice, by working backwards from the zero bit at the end. It satisfies \eqref{par} also on rows outside the ray, since their zero children are off.
+
+At each fixed row the label function is determined by a finite initial segment of the branch, including the next end if needed. In the other direction, different constant statuses disagree on a set of full measure. Convergence of row functions therefore fixes each finite portion of the ray eventually, and hence each finite list of completed digits. These arguments work with varying $T$.
+\end{proof}
+
+\section{From tests to a partition}\label{sec:partition}
+
+We next arrange that choosing one label in every row must cover a second space exactly once. The two sides will later have different roles in the same Schreier graph.
+
+Give the left space $L$ total mass one, with a row $X_s=K\times K$ of mass
+\[
+                     w_s=\tfrac12\,4^{-|s|}.
+\]
+Use coordinates $(x,u)$ of law $\lambda\times\lambda$ in the row. Only $x$ will be visible. For each potential label $a$ at $s$, including disabled labels, we construct a measure-preserving isomorphism
+\[
+             \phi_{s,a}:X_s\longrightarrow Y_{s,a}\subset R
+\]
+onto a subset of a right space $R$. The ranges for different labels are allowed to overlap. Put $\rho_{s,a}=\operatorname{pr}_1\circ\phi_{s,a}^{-1}$.
+
+\begin{lemma}\label{slots}
+The space $R$ and the maps can be fixed independently of $T$ so that a choice $m$ using enabled labels solves the three tests precisely when
+\begin{equation}\label{images}
+           \{z\in Y_{s,a}:m_s(\rho_{s,a}(z))=a\},\qquad (s,a)
+\end{equation}
+partition $R$ modulo null sets. Moreover for a fixed label and fixed parity of $|s|$ the ranges are pairwise disjoint.
+\end{lemma}
+
+\begin{proof}
+Write a test on adjacent rows $s,t$ as
+\[
+     P(m_s(x_s(z)),z)=Q(m_t(x_t(z)),z),
+\]
+where $P,Q$ take values in $\{0,1\}$. The experiment $z$ is $(x,y)$ in \eqref{wait} and \eqref{end}, with row coordinates $x,y$. In \eqref{par} it is $x$, with row coordinates $x,\theta x$. In each case both row coordinates have law $\lambda$.
+
+For this test put two disjoint slots in $R$, numbered zero and one, each of mass $\delta=\min(w_s,w_t)/16$. A slot carries the experiment $z$ and an extra independent fair stream $v$. For each $z$ include the whole $v$ fibre of slot $P(a,z)$ in $Y_{s,a}$ and that of slot $1-Q(c,z)$ in $Y_{t,c}$. Give the corresponding pieces the coordinates $x_s(z)$ and $x_t(z)$, respectively. The selected pieces use the two slots exactly once if and only if the two sides of the test agree. For example, a left value one and a right value zero send both pieces to slot one and leave slot zero vacant.
+
+Use fresh slots for every test. Each row meets at most five tests. Add a private slot for row $s$ of mass $w_s-\sum\delta>0$, subtracting its incident test masses. Give this slot coordinates $(x,v)$ and include it in every $Y_{s,a}$ with coordinate $x$. This accounts for total mass one on $R$, since each test has two ends. A shared slot meets only adjacent rows, proving the disjointness assertion.
+
+It remains to realize the specified coordinates by actual isomorphisms. In a row, split $u$ according to the required masses independently of $x$. Each piece still has an atomless conditional probability coordinate. In the independent test generate the other stream and $v$ from this coordinate. In the shift test on the child side generate the missing fair first bit and $v$, and on the parent side generate $v$ alone. These changes of variables can be made invertible by subdividing the unit interval and interleaving fair bits. The chosen slot number is a function of the experiment and the label, so forgetting that number loses no information. This gives $\phi_{s,a}$ over the prescribed coordinate. The assertion about \eqref{images} now follows on each slot separately.
+\end{proof}
+
+\section{Two generators and no extra matchings}\label{sec:core}
+
+At a point of $L$ or $R$ we need exactly one selected incident arrow. We first record the finite reason why two generators suffice.
+
+\begin{lemma}\label{odd}
+On a cycle with vertices $0,1,\ldots,2k$ in order, designate $0,2,\ldots,2k-2$ as ports. Suppose each vertex must be covered exactly once by cycle edges and external edges, with the latter allowed only at ports. Then exactly one port uses an external edge. For each such choice the cycle edges are uniquely determined.
+\end{lemma}
+\begin{proof}
+The cycle is odd. If two or more ports are used, take two successive used positions in increasing linear order. The intervening vertices form an isolated path of odd size after removing the used ports. Removing just one leaves an even path, whose matching is forced by its endpoints.
+\end{proof}
+
+\subsection{The base and its visible sets}
+
+Give $L$ and $R$ equal weight in $P=L\sqcup R$. Each point $p\in P$ carries a cycle of length $17$. Thus our base space is
+\[
+                 Z=P\times\{0,\ldots,16\}
+\]
+with uniform second coordinate. The first base map $A$ rotates the cycles one step. For this index take all of $Z$ visible, with trivial hidden coordinate. In particular the lifted first map will always advance the position by one over the same $p$.
+
+Assign the eight colors $(|s|\bmod 2,a)$ bijectively to the eight ports of Lemma~\ref{odd}. For $e=(s,a)$ of port $j$, set
+\[
+     D_e=X_s\times\{j\},\quad I_e=Y_{s,a}\times\{j\},\quad
+     H_e=X_s\times\{j+1\}.
+\]
+All these sets are disjoint as $e$ varies, by Lemma~\ref{slots}. Let $B$ exchange $D_e$ with $I_e$ by $\phi_{s,a}$ at position $j$, fixing all remaining points. Neither base map depends on $T$.
+
+The second base map is an involution. If both directions of any of its pairs were allowed in the lift, there would be unwanted choices even for a single prescribed matching. We will allow only the direction from $D_e$ to $I_e$, and only when $e$ is enabled. To this end, prescribe the following source blocks for $B$.
+\begin{enumerate}
+\item On an enabled pair take $D_e$ with visible coordinate $x$ and hidden coordinate $u$. Take $H_e$ separately, with trivial visible coordinate.
+\item On a disabled pair take the single block $D_e\cup H_e$ with trivial visible coordinate.
+\item Take the rest $U=Z\setminus\bigcup_e(D_e\cup H_e)$ as one block with trivial visible coordinate. It contains every $I_e$ and every point at position $16$.
+\end{enumerate}
+All blocks with trivial visible coordinate are standard and atomless, so they admit the required coordinates. For ranks greater than two take each further base map to be the identity with one block and trivial visible coordinate.
+
+Apply Theorem~\ref{incidence}. Write $F_1,F_{2,T},F_3,\ldots$ for the generators obtained. We use Remark~\ref{local} throughout, with a single list of all possible tests. Thus only $F_{2,T}$ varies. The action is essentially free. It is also ergodic. In fact, an invariant indicator, inserted on the second generator alone in the minus equation, is constant over $U\times\Omega$. Every orbit of the first generator visits position $16$, so this constant is its value almost everywhere.
+
+\subsection{Reading a matching}
+
+By the plus equation a matching is equivalent to visible functions $f_i:Z\to\{0,1\}$ satisfying
+\begin{equation}\label{baseeq}
+                      \sum_i (f_i+f_i\circ S_i^{-1})=1 .
+\end{equation}
+Here $S_1=A$, $S_2=B$ and the remaining $S_i$ are identities. Indeed the $L^1$ summability condition follows from \eqref{eq:match} by integration. Conversely an indicator solution chooses forward edges, and \eqref{eq:match} says that their endpoints cover each vertex once.
+
+If a block with trivial visible coordinate meets its own image in positive measure, its constant coefficient must be zero. Otherwise on the intersection that coefficient alone contributes two to \eqref{baseeq}. For $U$ the intersection includes position $16$. For the disabled blocks it includes $H_e$. This also eliminates the separate $H_e$ blocks and every generator after the second. Hence the only possible contributions of the second generator are from enabled $D_e$ to their images $I_e$.
+
+Apply Lemma~\ref{odd} on each base cycle. Over $(x,u)\in X_s$ there is exactly one outgoing selection on the second generator, and visibility makes its label $m_s(x)$ independent of $u$. Over a right point the incoming selections are exactly those in \eqref{images}. There is again precisely one. Lemma~\ref{slots} gives all three tests. Conversely a solution of the tests specifies the external selections on all the cycles, and Lemma~\ref{odd} supplies the unique first-generator selections. They are measurable, as only a finite lookup is involved. All of them are visible. This proves a bijection with $\mathcal D(T)$.
+
+\subsection{Variation of the action and the matching}
+
+If $T,T'$ agree on which options are enabled in a row, the second generators agree on the corresponding $D_e\cup H_e$ lifted to $Y$. They always agree over $U$. This follows from the locality in Remark~\ref{local}. The status of each option is clopen in $T$, and the row weights sum to one, so $T\mapsto F_{2,T}$ is continuous in $d_u$.
+
+To see injectivity, suppose an option is enabled in one tree and disabled in the other. In the first action the second generator maps the full preimage of $D_e$ to that of $I_e$. If it did so in the second action as well, taking $p_2=\one_{D_e}\circ\pi$ alone would give the minus equation with $g=\one_{I_e}-\one_{D_e}$. Its conclusion would make $\one_{D_e}$ constant on $D_e\cup H_e$, a contradiction. Every nonempty finite sequence occurs in the enabling rule, and all trees contain the root.
+
+For clarity consider convergence with the trees varying. Coordinatewise convergence in measure of the row choices is equivalent to convergence for the distance
+\[
+                    \sum_s w_s\lambda\{x:m_s(x)\ne m_s'(x)\}.
+\]
+It gives convergence in measure of the selected second-generator sources, hence also of the target sets by the fixed base map $B$. The finite cycle rule gives convergence of the first-generator selections. The resulting matching maps converge in $d_u$, since both generators and their inverses do. Conversely, a second-generator source is recognized by the equality of the matching map with $F_{2,T}$, by essential freeness. Its indicator can change only where one of those two maps changes. Reading the individual ports recovers convergence in every row. This proves the assertion on pairs by Lemma~\ref{code}, completing Theorem~\ref{main}.
+
+\subsection{The descriptive complexity}
+
+We give the upper bound explicitly to handle actions with stabilizers and infinitely many moves. In the weak topology the measure of the equality set of two automorphisms is upper semicontinuous. Indeed, use increasing finite measurable partitions separating points. The measure of agreement on the partition is continuous and decreases to the required measure. The same argument handles finite intersections of equality sets. Inclusion--exclusion and increasing limits therefore give a Borel test for a countable union of such sets to be conull.
+
+For a proposed matching $M\in\Aut$, test $M^2=1$, nullity of its fixed set, and agreement almost everywhere with at least one of the generator moves at each point. These are Borel conditions on $(a,M)$. Projection gives analyticity. The essentially free ergodic locus is Borel as well, by the fixed-set tests on words and the usual ergodicity criterion \cite{ga}.
+
+We use continuous reductions from zero-dimensional Polish spaces. The trees with a branch are complete analytic \cite{cdst}. To recall the reduction, write an analytic subset of Baire space as the projection of a closed set of pairs. Given $x$, put a nonempty word $s$ in $T_x$ if the cylinders of $x\upharpoonright |s|$ and $s$ have product meeting the closed set. Always include the root. Each test is clopen in $x$, and closedness identifies $[T_x]$ with the section at $x$. Every zero-dimensional Polish space is homeomorphic to a closed subspace of Baire space and hence to a branch space. The same closed-set representation on such a subspace proves the stated completeness convention. This proves Corollary~\ref{complete}.
+
+\section{The threshold in the simple degree}\label{sec:compact}
+
+The preceding action has many relations among its measurable choices, although it has no relations between generators on almost any orbit. We now allow stabilizers. This lets us lower the maximum degree and arrange that a fixed collection of edges witnesses a spectral gap. The matching problem will ignore those extra edges.
+
+\subsection{A fixed connectedness relation}
+
+Use Theorem~\ref{main} in rank two and write $C,D_T$ for the two automorphisms of its space $Y$. We need one detail of the construction. There are two fixed maps $D^+,D^-$ such that each $D_T$ is obtained by choosing between them on measurable pieces. Indeed, take the full tree and the tree containing just the root. Each potentially variable block pair is in one of these two states, and Remark~\ref{local} applies on its union.
+
+Make three copies of $Y$, denoting corresponding points by $y,y',y''$. Keep the arrows $C,D_T$ on the first copy and add
+\[
+                          y\longrightarrow y'\longrightarrow y'' .
+\]
+On the primed copy place the five fixed moves $C,D^+,D^-,P,Q$, where $P,Q$ generate a Bernoulli shift of $F_2$ on the same atomless space, using fair bits. We keep the arrows labelled even when two coincide. In any matching $y''$ must be paired with $y'$, so restriction to the unprimed copy is a bijection of matching spaces. All the variable arrows have their endpoints connected by paths of fixed arrows, going through the primed copy.
+
+\subsection{Realizing partial moves with two permutations}
+
+There are nine types of partial arrows in this construction. Reserve two ports for each type, one for its tail and one for its head. Write $k=18$. Replace each of the three kinds of points by the same finite set of vertices, with uniform weights, starting with a cycle
+\[
+                     v_0,w_0,v_1,w_1,\ldots,v_{k-1},w_{k-1},q .
+\]
+The vertices $v_i$ are the ports. A port is active if the corresponding arrow is present at that end. Join active ports in pairs according to the arrows. The active positions are fixed on each of the three copies, since each arrow type is a bijection from an entire copy onto an entire copy.
+
+Attach four private vertices $g_0,g_1,g_2,g_3$ to each $w_i$ and to $q$, using a new set of four each time. The first permutation $S$ rotates the displayed cycle and swaps $g_0$ with $g_1$ and $g_2$ with $g_3$ in every set. Define the second permutation $R_T$ by the following disjoint cycles.
+\begin{itemize}
+\item Transpose each active pair of external ports.
+\item For each private set use the cycle $(g_1\,g_2\,g_3)$.
+\item For an active port use $(w_i\,g_0)$, and for an idle port use $(v_i\,w_i\,g_0)$ with its own $g_0$. At $q$ always use $(q\,g_0)$.
+\end{itemize}
+These permutations preserve probability and have no fixed points. Their orders divide $2(2k+1)$ and $6$. Each $v_i$ has its two cycle neighbors and one more neighbor, external or private. Each $w_i$ and $q$ has its two cycle neighbors and $g_0$. The four private degrees are $2$ or $3$ at $g_0$, then $3,2,2$.
+
+If $g_0$ were matched outside its set, three vertices would have to match among themselves. Thus $g_0g_1$ and $g_2g_3$ are forced. Lemma~\ref{odd} now gives exactly one external match per cycle and a unique extension of every such choice. The remaining choices correspond exactly to the matchings on the unprimed copy. Parallel labelled arrows on the primed copy cannot be used, and on the unprimed copy essential freeness excludes ambiguity. The correspondence in both directions is continuous, also for varying $T$, since the copies are finite in number, the internal rules are finite, and the maps and their inverses vary continuously in $d_u$. The second permutation records $D_T$ on its dedicated tail port, so the parameter map remains injective.
+
+\subsection{A uniform spectral gap}
+
+Delete the varying external edges. The remaining fixed edges connect each entire finite cluster and join the three copies over every $y$. They still generate the same orbit relation for every $T$. We verify a uniform inequality
+\begin{equation}\label{gap}
+ \inf_{c\in\mathbb C}\|f-c\|_2^2
+ \ \le\ K_0\left(\|f-f\circ S\|_2^2+\|f-f\circ R_T\|_2^2\right)
+\end{equation}
+with $K_0$ independent of $T$.
+
+First consider $P,Q$ alone. The products of the coordinate signs on nonempty finite subsets of $F_2$ form an orthonormal basis of the mean-zero space. Indeed, they span the mean-zero cylinder functions. The group acts freely on these subsets, since it is torsion-free. This splits the representation into copies of the regular representation. To see a gap on each copy, root the four-regular tree and use
+\[
+        2|a b|\le |a|^2/\sqrt3+\sqrt3\,|b|^2
+\]
+on every parent--child edge, with the parent value first. Summing gives adjacency form bounded above by $2\sqrt3$ times the squared norm, since the root coefficient $4/\sqrt3$ is smaller. Hence the energy for the two generators is at least $(4-2\sqrt3)$ times the squared norm, first on finitely supported functions and then by density.
+
+Choose one fixed position on the primed copy and call the restriction there $f_0(y)$. Each other position over $y$ is linked to it by a fixed path of bounded length. There are also fixed paths from this position over $y$ to its counterparts over $Py$ and $Qy$. For a path of length $m$, the squared difference of endpoint values is bounded by $m$ times the sum of squared differences along its edges. Integrate over $y$. Each step is a restriction of a generator or its inverse, and each intermediate point is uniformly distributed on its copy and position. Thus each integrated edge term is bounded by the right-hand energy in \eqref{gap} times the total number of positions in the three copies. Applying the preceding gap to $f_0$, and comparing all other positions to $f_0$ with the same path estimate, proves \eqref{gap}. In particular the actions are ergodic.
+
+\subsection{Degree at most two}
+
+The degree test is Borel, since equalities of finitely many moves are Borel tests in measure. Here and below Borel operations on the graph can be made jointly in the parameter and the point. For a direct choice of representatives identify the probability space with fair bit streams. For each output bit take the measure-algebra preimage of the set where the bit is one. Its relative measure in the input cylinder of length $n$ is Borel in the transformation and the input. By conditional expectation convergence the limit recovers the bit almost everywhere. Taking a default value on failure gives joint Borel representatives. For each parameter we discard a null set and its countably many translates so the word identities and inverses hold everywhere in use.
+
+Components are seen by enumerating words in the generators. Thus the finite components and their cardinalities are Borel tests. An odd finite component is an obstruction, and an even finite path or cycle can be matched by a Borel finite choice using a fixed Borel order. One-ended rays form a null set. Indeed their endpoints have disjoint, measure-preserving images at the successive distances along the ray, so have measure zero, and the countable saturation is null.
+
+On each remaining line enumerate the two neighbors in Borel order. Regard $X\times\{0,1\}$ with uniform flags as the space of outgoing edges there. Let $r$ reverse an edge and let $t$ interchange the two flags at a vertex. Extend $r$ by the identity off the lines and keep $t$ the flag interchange everywhere. Both maps are pmp, since reversal is piecewise a generator move with a change of flag. They depend Borelly on the action in the weak topology, by integrating the joint Borel tests on a countable generating algebra.
+
+A matching on the lines is equivalent to a measurable sign function with
+\[
+                        h\circ r=h,\qquad h\circ t=-h .
+\]
+Mark the chosen edges by $+1$ in both directions. Off the lines take the two opposite signs in flag order. A complex solution of modulus one suffices, by assigning opposite signs to opposite semicircles with a half-open boundary convention. Apply Lemma~\ref{projection} below to the two generators $r,t$ with prescribed character $(1,-1)$. Having support of measure one is Borel. Together with the nullity test on odd finite components this completes Theorem~\ref{threshold}.
+
+\section{Exact bounds for a single transformation}\label{sec:paths}
+
+We return to the spectral test used on lines. When all edges come from one given transformation we have a continuous parameter for the relevant eigenvalue problem. We can then determine the precise Borel level. The last sections ask how far this method extends when the factor we prescribe is a compact homogeneous space.
+
+
+For $k\ge2$ write $\mathcal T_k$ for the automorphisms admitting a measurable $A$ for which
 \[
  A,TA,\ldots,T^{k-1}A\quad\text{partition }X,\qquad T^kA=A.
 \]
-Thus the orbits can be tiled by $k$ consecutive points. In particular on the aperiodic part a measurable perfect matching yields the base $A$ of the vertices matched to their successors; conversely pair each $x\in A$ with $Tx$ for $k=2$. Let $m_k(T)$ be the supremum of the measures of invariant measurable regions on which such a tiling exists. This records exact tilings on an invariant region. Arbitrary disjoint finite towers can cover a larger measure without tiling any entire component.
+Thus the orbits can be tiled by $k$ consecutive points. In particular on the aperiodic part a measurable perfect matching yields the base $A$ of the vertices matched to their successors. Conversely, pair each $x\in A$ with $Tx$ for $k=2$. Let $m_k(T)$ be the supremum of the measures of invariant measurable regions on which such a tiling exists. This records exact tilings on an invariant region. Arbitrary disjoint finite towers can cover a larger measure without tiling any entire component.
 
-We use continuous reductions from zero-dimensional Polish spaces. An $F_\sigma$ set is a countable union of closed sets ($\Sii$); a $\Piii$ set is a countable intersection of $F_\sigma$ sets. Completeness means that all sets in the indicated pointclass continuously reduce to the one in question.
+An $F_\sigma$ set is a countable union of closed sets ($\Sii$). A $\Piii$ set is a countable intersection of $F_\sigma$ sets.
 
 \begin{theorem}\label{tiling}
 For each $k\ge2$, $\mathcal T_k$ is $\Piii$-complete, even on aperiodic automorphisms of pure point spectrum. On the Polish space of ergodic automorphisms it is $\Sii$-complete. More precisely $\{m_k>r\}$ is $\Sii$-complete for $0\le r<1$, and $\{m_k\ge r\}$ is $\Piii$-complete for $0<r\le1$. The supremum defining $m_k$ is attained.
 \end{theorem}
-
-\begin{theorem}\label{factor}
-Let a countable group $G$ act on a compact metrizable abelian group $K$ by translations through a fixed dense homomorphism $\tau:G\to K$, with Haar probability measure. In $\Act(G,X,\mu)$, admitting this rotation as a measurable factor is a $\Piii$ property. On ergodic inputs it is $\Sii$ if the discrete character group $\widehat K$ is finitely generated.
-
-There is a fixed ergodic rotation of $\TT^{\NN}$ for which the factor test is $\Piii$-complete even on ergodic translations by a single transformation of a fixed compact connected abelian source group.
-\end{theorem}
-
-The classical spectral description of compact abelian rotations goes back to Halmos and von Neumann; see \cite{hvn,ga}. Our question concerns the parameter set of all source actions admitting a fixed target. The upper bound applies to arbitrary source actions, including those without pure point spectrum.
 
 \section{How much of an action carries a character?}
 Let $a\in\Act(G,X,\mu)$ and fix a homomorphism $\lambda:G\to\TT$, written multiplicatively in this section. On complex $L^2(X,\mu)$ set $U_g^a f(x)=f(a(g)x)$ and let $P_\lambda^a$ be orthogonal projection onto the subspace $U_g^a f=\lambda(g)f$ for all $g$. Each $U_g^a$ and its adjoint depend strongly continuously on $a$, first on indicators by the weak topology, then on $L^2$ by approximation.
@@ -60,10 +439,10 @@ If $|f|\le1$ then $|P_\lambda^a f|\le1$. Indeed the closed convex hull of the tw
 Take the union $B$ of the nonzero supports of $P_\lambda^a f_j$. These supports are invariant modulo null sets, and the projected $f_j$ span a dense subspace of the eigenspace. Every eigenfunction vanishes off $B$. On each successive new piece of the union normalize the corresponding projection to modulus one, obtaining a single eigenfunction of modulus $\mathbf1_B$. Approximate this function by the $f_j$ and use contractivity of the projection to obtain equality in the formula. Finally the strict superlevel set of each displayed upper semicontinuous norm is $F_\sigma$, and a countable union gives the claim.
 \end{proof}
 
-For $G=\ZZ$ and $\lambda(1)=\zeta=e^{2\pi i/k}$, a base of a $k$-tiling gives the eigenfunction taking value $\zeta^j$ on $T^jA$. Conversely, if $h$ has modulus one on an invariant region and transforms by $\zeta$, its $k$th power is invariant there. Divide $h$ by a fixed Borel $k$th root of $h^k$. The function now takes $k$th roots of unity as values, whose level sets give the desired base. Hence $m_k=m_\lambda$. In particular $m_k=1$ means a conull tiling. Lemma~\ref{projection} gives the stated upper bounds; on ergodic inputs positive support has measure one, so a single strict superlevel test suffices.
+For $G=\ZZ$ and $\lambda(1)=\zeta=e^{2\pi i/k}$, a base of a $k$-tiling gives the eigenfunction taking value $\zeta^j$ on $T^jA$. Conversely, if $h$ has modulus one on an invariant region and transforms by $\zeta$, its $k$th power is invariant there. Divide $h$ by a fixed Borel $k$th root of $h^k$. The function now takes $k$th roots of unity as values, whose level sets give the desired base. Hence $m_k=m_\lambda$. In particular $m_k=1$ means a conull tiling. Lemma~\ref{projection} gives the stated upper bounds. On ergodic inputs positive support has measure one, so a single strict superlevel test suffices.
 
-\section{Lower bounds on paths}
-We recall a useful elementary completeness test. If $D$ is a dense meager $F_\sigma$ subset of a nonempty perfect Polish space $Y$, then $D$ is $\Sii$-complete. To see the lower bound, write $D=\bigcup_j F_j$ for increasing closed nowhere dense sets. Encode the successive positions of ones of a binary sequence in nested balls. A finite list $s$ of positions has a center $y_s\in D$ in the current ball. Choose the child balls, with closures inside that ball and avoiding $F_{|s|}$, to shrink towards $y_s$ as the next position tends to infinity. Choose centers in $D$ by density, with diameters at most $2^{-|s|-1}$ and using a complete compatible metric. A sequence with finitely many ones maps to its last center. An infinite list maps to a limit outside every $F_j$. This gives a continuous reduction of $\mathrm{FIN}$, the sequences with finitely many ones. We use the standard facts that $\mathrm{FIN}$ is $\Sii$-complete and $\mathrm{FIN}^{\NN}$ is $\Piii$-complete \cite{cdst}; the latter also follows by reducing the countably many $F_\sigma$ conditions separately.
+\section{Lower bounds on paths}\label{sec:pathlower}
+We recall a useful elementary completeness test. If $D$ is a dense meager $F_\sigma$ subset of a nonempty perfect Polish space $Y$, then $D$ is $\Sii$-complete. To see the lower bound, write $D=\bigcup_j F_j$ for increasing closed nowhere dense sets. Encode the successive positions of ones of a binary sequence in nested balls. A finite list $s$ of positions has a center $y_s\in D$ in the current ball. Choose the child balls, with closures inside that ball and avoiding $F_{|s|}$, to shrink towards $y_s$ as the next position tends to infinity. Choose centers in $D$ by density, with diameters at most $2^{-|s|-1}$ and using a complete compatible metric. A sequence with finitely many ones maps to its last center. An infinite list maps to a limit outside every $F_j$. This gives a continuous reduction of $\mathrm{FIN}$, the sequences with finitely many ones. We use the standard facts that $\mathrm{FIN}$ is $\Sii$-complete and $\mathrm{FIN}^{\NN}$ is $\Piii$-complete \cite{cdst}. The latter also follows by reducing the countably many $F_\sigma$ conditions separately.
 
 Fix an irrational $\alpha$ and on $\TT^2=(\mathbb R/\ZZ)^2$ consider translation $T_t$ by $(\alpha,t)$. It is aperiodic for every $t$. Fourier characters show that
 \[
@@ -74,36 +453,135 @@ Indeed a nonzero eigenfunction has a nonzero Fourier coefficient at a character 
 
 Place the translations $T_{t_j}$ on fixed disjoint standard atomless pieces of masses $2^{-j-1}$, $j\ge0$, and take their disjoint sum. The map from the sequence $(t_j)$ to the resulting automorphism is continuous by the uniform bound on the measure of the tail. The maximal tiled mass is the weighted sum of $\mathbf1_{D_k}(t_j)$. Attaining mass one therefore tests $D_k^{\NN}$. For a threshold $r\in(0,1)$ place this construction on mass $r$ and a fixed irrational circle rotation with no $k$-cycle factor on the rest. Attaining at least $r$ again tests all the coordinates. A single torus translation proves hardness for the strict superlevel tests at every $r<1$. All these examples are aperiodic and have pure point spectrum.
 
-In the ergodic subspace the tiling property is dense: the translation by $(\alpha,1)$ on $\TT\times\ZZ/k\ZZ$ is ergodic, aperiodic and has that factor, and the conjugacy class of an aperiodic automorphism is weakly dense. Weak mixing is residual and excludes a nontrivial finite-order eigenvalue. These classical genericity facts, and Polishness of the ergodic subspace, are recalled in \cite{ga}. The dense meager $F_\sigma$ test above proves the remaining hardness claim of Theorem~\ref{tiling}.
+In the ergodic subspace the tiling property is dense. The translation by $(\alpha,1)$ on $\TT\times\ZZ/k\ZZ$ is ergodic, aperiodic and has that factor, and the conjugacy class of an aperiodic automorphism is weakly dense. Weak mixing is residual and excludes a nontrivial finite-order eigenvalue. These classical genericity facts, and Polishness of the ergodic subspace, are recalled in \cite{ga}. The dense meager $F_\sigma$ test above proves the remaining hardness claim of Theorem~\ref{tiling}.
+
 
 \begin{corollary}
-The set from Thornton's Problem 42 is $\Piii$-hard. On the aperiodic diagonal subfamily of free-group actions given by $s_i\mapsto T$ on every free generator, its exact relative Borel complexity is $\Piii$-complete.
+On the diagonal subfamily of actions sending every free generator to the same aperiodic transformation, measurable perfect matchability is $\Piii$-complete.
 \end{corollary}
 \begin{proof}
-The assignment is continuous in the product action topology. Its undirected simple Schreier graph has exactly the edges $\{x,Tx\}$. Thus the perfect-matching test is $\mathcal T_2$ there. Theorem~\ref{tiling} applies. This gives a lower bound for the full problem; its proposed analytic completeness is a separate question.
+The diagonal map is a homeomorphism onto its image and the matching test there is $\mathcal T_2$. Apply Theorem~\ref{tiling}.
 \end{proof}
 
-\section{Putting eigenfunctions together}
-Use additive notation for $K$ and its countable discrete dual $D=\widehat K$. A factor map to $K$ pulls each $\chi\in D$ back to a measurable unit-modulus eigenfunction for $\chi\circ\tau$. Conversely assume $m_{\chi\circ\tau}(a)=1$ for all $\chi$. To reconstruct a point of $K$ the choices of eigenfunctions must respect multiplication.
+\section{Prescribing a compact homogeneous factor}\label{sec:factor}
 
-In the group of measurable circle-valued functions modulo null sets, choose lifts inductively on the increasing sequence of subgroups generated by an enumeration of $D$. Suppose that $h_d$ have been chosen homomorphically on a subgroup $D_0$, and a new element is $e$. Choose a unit eigenfunction $u$ for $e\circ\tau$. If no positive multiple of $e$ is in $D_0$, this choice extends freely. Otherwise let $l$ be the least positive integer with $le\in D_0$. The quotient $h_{le}/u^l$ is invariant and has a measurable invariant $l$th root by a Borel branch on the circle. Multiply $u$ by that root. Its $l$th power is now $h_{le}$, which gives a well-defined homomorphic extension on $D_0+\ZZ e$. Iteration constructs all $h_d$.
+A $k$-tiling prescribes a factor with $k$ points in cyclic order. Replacing this finite space by the circle still requires only one eigenvalue. Replacing it by the dyadic odometer requires eigenvalues of order $2^j$ for every $j$. Could a single test of the same Borel class do the work of this sequence? We give a criterion which does not require commutativity.
 
-Remove a common invariant null set where a character identity or an equivariance identity fails; both groups involved are countable. For the remaining $x$, $d\mapsto h_d(x)$ is an element of $\widehat D=K$ by Pontryagin duality. This map is measurable by its countably many coordinates. The pushforward measure is invariant under $\tau(G)$, hence under $K$ by density and continuity on continuous test functions. It is Haar measure. Therefore the factor condition is exactly
+Let $G$ be a countable group. Fix a homomorphism $\tau:G\to K$ with dense image in a compact metrizable group, and a closed subgroup $H\le K$. Give $Y=K/H$ its invariant probability measure and let $G$ act by left translation. Assume that $Y$ has more than one point. Replacing $K$ by its effective quotient, we take
 \[
- \bigcap_{\chi\in D}\{a:m_{\chi\circ\tau}(a)=1\}.
+                         \bigcap_{k\in K} kHk^{-1}=\{1\}.
 \]
-This is $\Piii$. On ergodic inputs it suffices to test positive support for each member of any generating set of $D$: products and conjugates supply the remaining eigenfunctions. For finitely generated $D$ this is a finite intersection of $F_\sigma$ sets.
+Write $\Fac(Y)$ for the set of actions in $\Act(G,X,\mu)$ admitting a measurable equivariant map to $Y$. Such a map necessarily sends $\mu$ to the specified measure. Its image measure is invariant under the dense subgroup, hence under $K$ by continuity on continuous test functions.
 
-\section{A fixed infinite torus target}
-To make countably many independent tests in a single ergodic translation we need a dense countable exceptional set in a thin parameter space. Let
+\begin{theorem}\label{factor}
+For every countable $G$ the set $\Fac(Y)$ is $\Piii$. On ergodic inputs it is $F_\sigma$ if $K$ is a Lie group.
+
+Suppose in addition that $\tau$ factors through a surjection onto a countably infinite amenable group. Then $\Fac(Y)$ is $\Piii$-complete. On ergodic inputs it is
+\[
+ \begin{cases}
+       \Sii\text{-complete}&\text{if }K\text{ is a Lie group},\\
+       \Piii\text{-complete}&\text{otherwise}.
+ \end{cases}
+\]
+All these lower bounds hold with the source actions essentially free.
+\end{theorem}
+
+This includes every infinite countable amenable $G$. It also covers arbitrary $G$ with infinite abelian image. For abelian $K$ the Lie condition says precisely that $\widehat K$ is finitely generated. The distinction goes beyond the classical spectral classification of rotations \cite{hvn}. In particular, no assumptions on the spectrum of the input appear in the upper bound. In another direction, Ioana and Tucker-Drob \cite{iotd} prove that for strongly ergodic sources even weak containment of a distal target yields a factor. The lower bounds below use sources with a great deal of flexibility under approximation.
+
+\subsection{Seeing a finite-dimensional orbit}
+
+First suppose $K$ is a Lie group. Realize $Y$ as the orbit of a vector in a finite-dimensional orthogonal representation $V$ of $K$. Indeed, matrix coefficients separate cosets after averaging on the right by $H$, by Peter--Weyl \cite[Theorem 37.5]{et}. Thus $H$ is an intersection of stabilizers of $H$-fixed vectors. A descending chain of closed subgroups of a compact Lie group stabilizes. The dimensions first stabilize, the identity components then agree, and the remaining component groups are finite. A finite intersection suffices, giving the vector in a finite direct sum, viewed over $\mathbb R$.
+
+For $a\in\Act(G,X,\mu)$ let $W_a$ be the closed linear subspace of $L^2(X,V)$ consisting of functions satisfying $f(a(g)x)=\tau(g)f(x)$ for all $g$ almost everywhere. For fixed $f$ the distance to $W_a$ is lower semicontinuous in $a$. Indeed the proof of Lemma~\ref{projection} applies to the joint kernels of the operators
+\[
+            u\longmapsto u\circ a(g)-\tau(g)u.
+\]
+The norm of the projection is upper semicontinuous, which gives the distance claim by Pythagoras.
+
+Let $m_Y(a)$ be the supremum of measures of invariant sets admitting an equivariant map to $Y$. As before, it is attained by patching a sequence on successive differences. Choose $\delta>0$ so that points within distance $\delta$ of $Y$ have a unique nearest point in $Y$. Such a radius exists by the tubular neighborhood theorem for the compact smooth orbit. The nearest-point map is equivariant.
+
+Fix a countable dense set of pairs $(S,f)$, where $S$ is measurable and $f$ is $Y$-valued on $S$ and zero off $S$. Use the measure-algebra metric and the $L^2$ metric. For $0\le r<1$ we have
+\[
+ m_Y(a)>r\quad\Longleftrightarrow\quad
+ \operatorname{dist}(f,W_a)^2 < \delta^2(\mu(S)-r)
+ \quad\text{for some such pair}.
+\]
+An exact solution extended by zero and then approximated proves necessity. Conversely project $f$ onto $W_a$. On a subset of $S$ of measure greater than $r$ this projection is within $\delta$ of $Y$. The whole region where it is that close is invariant, and nearest-point projection there gives the desired map. Each strict sublevel test is $F_\sigma$. Thus $m_Y=1$ is $\Piii$, and for ergodic $a$ it suffices to ask for $m_Y>0$.
+
+\subsection{Passing to a limit of targets}
+
+Write $K$ as the inverse limit of Lie quotients $K_n=K/N_n$, where $N_n$ are decreasing closed normal subgroups with trivial intersection and $N_0=K$ \cite[Corollary 37.7]{et}. The inverse limit of $Y_n=K/(N_nH)$ is $Y$, by compactness. Equip each $Y_n$ with a compatible $K$-invariant metric. If $K$ is not a Lie group we can and do pass to a subsequence so that $N_nH$ decreases strictly at each step. Otherwise some $N_n$ would be contained in $H$, hence trivial by effectiveness.
+
+We claim that
+\begin{equation}\label{compactlim}
+                         \Fac(Y)=\bigcap_n\Fac(Y_n).
+\end{equation}
+The issue is that maps to successive quotients need not agree. Choose arbitrary equivariant maps $\phi_m:X\to Y_m$ and denote their projections by $\phi_{m,j}$ for $j\le m$. All distances between corresponding projections are invariant functions. Work on a common invariant conull set.
+
+Here is an invariant way to choose a convergent subsequence at each point. Start with all indices. At step $r\ge1$, among the retained indices $m\ge r$ take the least one for which infinitely many retained indices $l\ge r$ satisfy
+\[
+            d_j(\phi_{l,j}(x),\phi_{m,j}(x))<2^{-r}
+                       \quad (1\le j\le r).
+\]
+Such an index exists by compactness of the finite product. Keep just these $l$, dropping those at most $m$. All the choices are measurable and invariant since they use only countably many tests on invariant distances. The successive chosen indices give a sequence Cauchy in each projection. The limits are compatible and equivariant. They give the required map to $Y$, proving \eqref{compactlim} and the upper bounds.
+
+\section{Approximating a factor while keeping its quotients}\label{sec:marked}
+
+The lower bound for a non-Lie target requires a little care. If each of infinitely many tests eventually settles down to a positive answer, their witnesses must still exist in the limit. Requiring a witness for the full target to converge would force a positive answer even when one of the tests changes infinitely often. We will keep precisely the lower quotient maps when a test changes.
+
+First work with the infinite amenable quotient $\Lambda$ of $G$, using $\tau$ also for the induced dense homomorphism. Let $B$ be a Bernoulli shift of $\Lambda$ with standard atomless base. On standard atomless spaces take the actions
+\[
+              b_n=K_n\times B,\qquad b_\infty=K\times B
+\]
+with the diagonal action, using left translation on the first coordinate. They are ergodic by weak mixing of $B$. In the Lie case use the levels $K_0=\{1\}$ and $K_1=K$ only. A copy of one of these actions means its transport to $(X,\mu)$ by a measure isomorphism. A copy marked through level $n$ also records the natural maps to $K_j$ for $j\le n$, transported by the same isomorphism. Give these maps the topology of convergence in measure.
+
+\begin{lemma}\label{marked}
+Suppose $N_{n+1}H\subsetneq N_nH$. No copy of $b_n$ admits $Y_{n+1}$ as a factor. The copies of $b_n$ and of $b_\infty$, marked through level $n$, have the same closure in the space of marked ergodic actions.
+\end{lemma}
+\begin{proof}
+Every finite-dimensional invariant subspace for $K_n\times B$ consists of functions of the first coordinate. Indeed the orthogonal complement of these functions has matrix coefficients tending to zero at infinity, first on finite sums of simple tensors by mixing, then by density. A nonzero finite-dimensional unitary representation of an infinite group cannot have this property, by summing squares of matrix entries. Pulling back the coordinates of an orbit embedding of $Y_{n+1}$, we would therefore obtain a map $K_n\to Y_{n+1}$. Pull it back to a map $u$ on $K$. Then $k^{-1}u(k)$ is invariant under the dense subgroup, hence constant almost everywhere by ergodicity. Thus $u(k)=ky$ almost everywhere for a fixed $y$. Since $u$ factors through $K_n$, every element of $N_n$ fixes $y$. Normality now gives $N_n\subseteq N_{n+1}H$, a contradiction.
+
+To prove the closure assertion it suffices to use measure-preserving maps between the two models which respect the marks and are equivariant up to arbitrarily small probability of error on a prescribed finite set of group elements. Here is why. Suppose $\Phi$ maps the first model to the second. On the second take a finite measurable partition refining all sets in a weak neighborhood test and their specified translates. Refine further by a finite partition on which each mark varies by less than a prescribed amount. Match each inverse-image atom to its atom by a measure isomorphism, possible by atomlessness. The resulting isomorphism identifies the marks to the prescribed accuracy. For each tested set $D$ and move $g$, membership in $g\Phi^{-1}D$ and in $\Phi^{-1}(gD)$ agrees except on the equivariance error. Thus transporting the first action approximates the second.
+
+From $b_\infty$ to $b_n$ use the quotient map. In the other direction let $q:K\to K_n$ be the quotient and choose a Borel section $\sigma$ \cite{cdst}. The Bernoulli base supplies independent uniform priorities $r_a$, independent Haar elements $h_a$ of $N_n$, and an independent copy $\eta$ of $B$, indexed by $a\in\Lambda$. Write $\xi$ for the full random input. Given a nonempty finite set $E\subset\Lambda$, let $a=a(\xi)$ minimize $r_a$ on $E$. Ties are null. Define
+\[
+ \Phi(x,\xi)=
+ \left(\tau(a)\,\sigma\!\left(q(\tau(a))^{-1}x\right)h_a,\ \eta\right).
+\]
+The first component has conditional Haar law on $q^{-1}(x)$, and is independent of $\eta$. Thus $\Phi$ preserves probability and all the marks. With the left shift, $a(g\xi)=ga(\xi)$ whenever the smallest priority on $E\cup g^{-1}E$ lies in $E\cap g^{-1}E$. On that event $\Phi$ intertwines $g$ exactly. The error probability is at most
+\[
+                     \frac{|E\triangle g^{-1}E|}{|E\cup g^{-1}E|}.
+\]
+A single F{\o}lner set makes these bounds arbitrarily small for finitely many $g$. This proves the lemma.
+\end{proof}
+
+\subsection{A continuous lower bound}
+
+Use complete compatible metrics on the Polish space of ergodic $\Lambda$-actions and on each $L^0(X,K_j)$ \cite{ga}. In a finite product use the maximum metric. Equivariance of a mark is closed for these topologies. Indeed composition by a varying transformation is continuous in measure, first for simple functions by the weak topology, and then by approximation and preservation of measure.
+
+For a non-Lie target, write the ergodic actions admitting $Y_{i+1}$ as an increasing union $\bigcup_s F_{i,s}$ of relatively closed sets, by the Lie case of the upper bound. Given a binary array $(z(i,s))_{i,s\ge0}$ we will produce an ergodic action with factor $Y$ exactly when every row contains finitely many ones.
+
+Start at a copy of $b_\infty$ with all its marks. At stage $s$ inspect $z(i,s)$ for $i\le s$. If there is a one, let $i$ be the least such index. Move to another fully marked copy of $b_\infty$, arbitrarily close in the action and in the marks through $i$, whose action avoids $F_{i,s}$. This is possible by Lemma~\ref{marked}. First approximate by $b_i$, then approximate back inside the open complement. If all inspected entries are zero, leave the copy unchanged.
+
+For precision, start with radius one. At each step make the change in the controlled coordinates less than one quarter of the preceding radius. Choose a new positive radius less than half the preceding radius and, when a closed set has just been avoided, less than the distance of the new action from that set. Make the choices once per finite history. The actions converge uniformly as functions of the array and their limit is continuous. After a choice of radius $\rho$ the limit action is within $\rho/2$ of the current action, so it remains outside each avoided set.
+
+If $i$ is the first row with infinitely many ones, it is selected at unbounded stages. The limit therefore misses every $F_{i,s}$, so it lacks the factor $Y_{i+1}$. If all rows have finitely many ones, each mark is controlled from some stage on. All the marks converge. The limit maps are equivariant and compatible, hence give a map to $K$ and then to $Y$. This reduces $\mathrm{FIN}^{\NN}$ to the factor test.
+
+For a nontrivial Lie target apply the same argument with one row, $i=0$, and the closed exhaustion of $\Fac(Y)$ on ergodic sources. An input with finitely many ones leaves a final copy of $b_\infty$, while an infinite input avoids the exhaustion. This reduces $\mathrm{FIN}$. Taking disjoint sums with fixed positive weights as in Section~\ref{sec:pathlower} now gives $\Piii$-hardness on unrestricted inputs. A map to $Y$ exists on the sum exactly when it exists on every summand, since equivariant maps out of the summands automatically have the correct image law.
+
+Finally pull back through $G\to\Lambda$ and take the product with a fixed Bernoulli shift of $G$ with atomless base. Both operations are continuous and preserve ergodicity when present. The product is essentially free. No new compact factor appears. Indeed the orthogonal complement of the original $L^2$ space again has matrix coefficients vanishing at infinity. Each orbit embedding of $Y_j$ therefore descends to the original action, and \eqref{compactlim} applies. This completes the proof of Theorem~\ref{factor}.
+
+\subsection{A fixed connected source for an infinite torus}
+
+Even the requirement that all sources be ergodic translations of a single compact connected abelian group can leave the full $\Piii$ lower bound for a fixed target. We retain here an explicit family giving this stronger restriction. Let
 \[
  C=\left\{1+\sum_{j=2}^\infty b_j2^{-j!}:b_j\in\{0,1\}\right\}.
 \]
-This is a perfect compact subset of $(0,\infty)$ and $C\cap\QQ$ is countable and dense, since finite digit strings give rational points. It has upper box dimension zero. At a scale $2^{-r}$ with $j!\le r<(j+1)!$, fixing the digits up to $j+1$ leaves a tail smaller than the scale; $2^{j+O(1)}$ intervals cover $C$. The same argument applies to every finite power.
+This is a perfect compact subset of $(0,\infty)$ and $C\cap\QQ$ is countable and dense, since finite digit strings give rational points. It has upper box dimension zero. At a scale $2^{-r}$ with $j!\le r<(j+1)!$, fixing the digits up to $j+1$ leaves a tail smaller than the scale. $2^{j+O(1)}$ intervals cover $C$. The same argument applies to every finite power.
 
-Put $F=\QQ(C)\subset\mathbb R$. Every finite-dimensional $F$-linear subspace of $\mathbb R$ has Lebesgue measure zero. Indeed it is a countable union of images of finite powers of $C$ under finite linear combinations of rational expressions with fixed real coefficients. Restrict each denominator to have absolute value at least $1/n$, then take the union over $n$. These maps are Lipschitz on the resulting bounded pieces by the polynomial difference identity and the bounds on their denominators. Their images have Hausdorff dimension zero. Recursively choose $\theta_0,\theta_1,\ldots$ so that $1,\theta_0,\theta_1,\ldots$ are linearly independent over $F$. Fix the target translation by $(\theta_i)_i$ on $\TT^{\NN}$; independence implies it is ergodic.
+Put $F=\QQ(C)\subset\mathbb R$. Every finite-dimensional $F$-linear subspace of $\mathbb R$ has Lebesgue measure zero. Indeed it is a countable union of images of finite powers of $C$ under finite linear combinations of rational expressions with fixed real coefficients. Restrict each denominator to have absolute value at least $1/n$, then take the union over $n$. These maps are Lipschitz on the resulting bounded pieces by the polynomial difference identity and the bounds on their denominators. Their images have Hausdorff dimension zero. Recursively choose $\theta_0,\theta_1,\ldots$ so that $1,\theta_0,\theta_1,\ldots$ are linearly independent over $F$. Fix the target translation by $(\theta_i)_i$ on $\TT^{\NN}$. Independence implies it is ergodic.
 
-The source group is $S=(\widehat{\QQ_{\rm disc}})^{\NN}$, a compact connected metrizable group with character group $\bigoplus_i\QQ$. For each $t=(t_i)\in C^{\NN}$ translate $S$ by the element whose $i$th coordinate is the character
+Use the fixed source group $S=(\widehat{\QQ_{\rm disc}})^{\NN}$, a compact connected metrizable group with character group $\bigoplus_i\QQ$. For each $t=(t_i)\in C^{\NN}$ translate $S$ by the element whose $i$th coordinate is the character
 \[
  q\longmapsto \exp(2\pi i q t_i\theta_i)\qquad(q\in\QQ).
 \]
@@ -114,13 +592,29 @@ If the target is a factor, each $\exp(2\pi i\theta_i)$ is a source eigenvalue. T
 \[
  \theta_i-\sum_j q_j t_j\theta_j\in\ZZ
 \]
-forces $q_i t_i=1$ and $q_j=0$ for $j\ne i$ by independence over $F$. Hence $t_i$ must be rational for every $i$. Conversely if every $t_i$ is rational, evaluate the $i$th source character at $1/t_i$ to obtain the $i$th circle coordinate of the required factor. The resulting homomorphism is onto since each coordinate evaluation is onto, or equivalently because its image is compact and contains a dense target orbit after translation. Thus the factor test on this family is precisely $(C\cap\QQ)^{\NN}$. This set is $\Piii$-complete by the dense-countable test above. Identifying the source Haar space once with $(X,\mu)$ completes Theorem~\ref{factor}.
+forces $q_i t_i=1$ and $q_j=0$ for $j\ne i$ by independence over $F$. Hence $t_i$ must be rational for every $i$. Conversely if every $t_i$ is rational, evaluate the $i$th source character at $1/t_i$ to obtain the $i$th circle coordinate of the target rotation as a factor. The resulting homomorphism is onto since each coordinate evaluation is onto, or equivalently because its image is compact and contains a dense target orbit after translation. Thus the factor test on this family is precisely $(C\cap\QQ)^{\NN}$. This set is $\Piii$-complete by the dense-countable test above. A single identification of the source Haar space with $(X,\mu)$ gives the claimed family.
 
-\noindent\textbf{Acknowledgment.} I initiated this investigation of published questions in mathematical logic. Astra, an OpenAI system, developed the spectral support argument and the rotation constructions and assisted in writing this paper.
+\section{Scope of the formal verification}\label{sec:verification}
+
+The accompanying Lean 4 development proves the answer to Question~5.1 directly. The theorem \texttt{Matching.rigid\_action} constructs a probability-preserving action of the free group on any countable set of generators, on an explicit standard atomless probability space. It proves essential freeness, ergodicity of each generator, the constant-degree conclusion of Corollary~\ref{point} and the absence of a matching measurable for the completed probability measure. The argument allows a putative matching to differ from its measurable representative on a null set. No measure-preservation hypothesis on the matching is imposed.
+
+For Problem~42, \texttt{Matching.solution\_space} proves the correspondence with branches and convergence in both directions at the level of the two-slot tests. The formalization indexes $s$ by the list of completed digits and the number of trailing zeros. It rules out infinite waiting by flipping a distant bit. The theorem \texttt{Matching.complete\_analytic\_cover} includes a continuous reduction for every analytic subset of Baire space. The local cycle equations and the four private vertices are checked in \texttt{Matching.odd\_cycle} and \texttt{Matching.guard}.
+
+The general relative lift, realization of the slots by measure isomorphisms, passage to the parameterized family of actions, spectral estimates and Borel classifications are proved here on paper. The finite computations test the construction at small sizes independently of Lean.
+
+\noindent\textbf{Acknowledgment.}
+I set the research objective and requested formal verification. Astra, an OpenAI Codex assistant, identified the questions, developed the constructions and proofs, searched the literature and wrote the manuscript, the Lean proofs and the finite checks. The first version, entitled \emph{Measurable matchings on paths and the complexity of rotation factors}, contained the path results and the abelian upper bounds, together with the infinite torus example. The use of potentials in the present version owes much to the work of Kun and of Kun and Tóth.
+
+\clearpage
 \begin{thebibliography}{9}
-\bibitem{thornton} R.~Thornton, Problem 42 in \emph{Open Problems in Computability Theory and Descriptive Set Theory} (2025). \href{https://arxiv.org/pdf/2507.03972#page=13}{Original problem}.
+\bibitem{thornton} R.~Thornton, Problem 42 in G.~Barmpalias et al., \emph{Open problems in computability theory and descriptive set theory} (2025), p.~13. \href{https://arxiv.org/pdf/2507.03972#page=13}{arXiv:2507.03972}.
+\bibitem{kt} G.~Kun and L.~M.~Tóth, \emph{Graphings with few circulations} (2025), especially Section 3.1 and Question 5.1, p.~15. \href{https://arxiv.org/abs/2512.17071}{arXiv:2512.17071}.
+\bibitem{kun} G.~Kun, \emph{The measurable Hall theorem fails for treeings}, version 3 (2024). \href{https://arxiv.org/abs/2106.02013v3}{arXiv:2106.02013}.
+\bibitem{ln} R.~Lyons and F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}. \href{https://arxiv.org/abs/0911.0092}{arXiv:0911.0092}.
 \bibitem{ga} A.~S.~Kechris, \emph{Global Aspects of Ergodic Group Actions}, Mathematical Surveys and Monographs 160, AMS, 2010. \href{https://doi.org/10.1090/surv/160}{Book}.
 \bibitem{hvn} P.~R.~Halmos and J.~von Neumann, \emph{Operator methods in classical mechanics, II}, Ann.\ of Math.\ \textbf{43} (1942), 332--350. \href{https://doi.org/10.2307/1968872}{Journal article}.
+\bibitem{iotd} A.~Ioana and R.~Tucker-Drob, \emph{Weak containment rigidity for distal actions}, Theorem 1.1. \href{https://arxiv.org/abs/1507.05357}{arXiv:1507.05357}.
+\bibitem{et} P.~Etingof, \emph{Lie Groups and Lie Algebras, I}, MIT 18.745, Theorem 37.5 and Corollary 37.7. \href{https://math.mit.edu/~etingof/lnlg.pdf#page=172}{Lecture notes}.
 \bibitem{cdst} A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995. \href{https://doi.org/10.1007/978-1-4612-4190-4}{Book}.
 \end{thebibliography}
 \end{document}

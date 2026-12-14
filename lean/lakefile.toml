@@ -1,0 +1,48 @@
+name = "matching_problem"
+version = "2.0.0"
+defaultTargets = ["MatchMain"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "MatchMain"
+roots = [
+  "MatchAction",
+  "MatchBalance",
+  "MatchBox",
+  "MatchCode",
+  "MatchCoins",
+  "MatchConvergence",
+  "MatchCycle",
+  "MatchDigits",
+  "MatchFree",
+  "MatchGroup",
+  "MatchIncidence",
+  "MatchInvolution",
+  "MatchLimit",
+  "MatchMain",
+  "MatchMoment",
+  "MatchParity",
+  "MatchPotential",
+  "MatchPrefix",
+  "MatchReduction",
+  "MatchRigid",
+  "MatchRows",
+  "MatchSchedule",
+  "MatchSeparate",
+  "MatchSeries",
+  "MatchSlots",
+  "MatchSpace",
+  "MatchSteps",
+  "MatchTail",
+  "MatchThornton",
+  "MatchTurn",
+  "MatchUnique",
+  "MatchWalk"
+]
