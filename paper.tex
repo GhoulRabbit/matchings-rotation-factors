@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -32,11 +28,18 @@
 \newcommand{\calA}{\mathcal A}
 \newcommand{\calY}{\mathcal Y}
 \newcommand{\calB}{\mathcal B}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Measurable perfect matchings in Schreier graphs\\of free groups\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 2 \quad First posted 6 December 2026
+{\fontsize{19bp}{23bp}\selectfont\bfseries Measurable perfect matchings\\ in Schreier graphs of free groups\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 13 December 2026\quad (first posted 6 December 2026)
 \end{center}
 \noindent\textbf{Abstract.}
 For a free group of rank $2\le d\le\infty$, every zero-dimensional Polish space occurs as the space of measurable perfect matchings of an essentially free ergodic probability-preserving action. These actions can be chosen continuously from trees by varying one generator. In particular, existence of a matching is complete analytic. This answers two questions of Riley Thornton. We construct a lift in which the incidence equation forces each edge indicator to use only a prescribed part of the available information. If relations are allowed, degree three suffices for completeness, even with a common orbit relation and a uniform spectral gap. At degree two the test is Borel. For actions of countably infinite amenable groups we also classify the complexity of admitting a fixed compact homogeneous factor. On ergodic inputs the dividing line is the Lie property of the effective compact group.
@@ -602,7 +605,7 @@ For Problem~42, \texttt{Matching.solution\_space} proves the correspondence with
 
 The general relative lift, realization of the slots by measure isomorphisms, passage to the parameterized family of actions, spectral estimates and Borel classifications are proved here on paper. The finite computations test the construction at small sizes independently of Lean.
 
-\noindent\textbf{Acknowledgment.}
+\section*{Acknowledgment}
 I set the research objective and requested formal verification. Astra, an OpenAI Codex assistant, identified the questions, developed the constructions and proofs, searched the literature and wrote the manuscript, the Lean proofs and the finite checks. The first version, entitled \emph{Measurable matchings on paths and the complexity of rotation factors}, contained the path results and the abelian upper bounds, together with the infinite torus example. The use of potentials in the present version owes much to the work of Kun and of Kun and Tóth.
 
 \clearpage

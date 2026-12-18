@@ -24,7 +24,7 @@ Run python verify.py with Python 3.10 or later to check the finite constructions
 
 Astra, an OpenAI Codex assistant, identified the questions, developed the proofs, wrote the manuscript, and implemented and checked the formalization and computations. This is a preprint.
 
-PDF SHA-256 `76f48e711dd6b8e9c7876f4723abf7057ab8d03ed0326944e4e3d412e3345541`.
+PDF SHA-256 `73adffe2c7baf334cd38de6c026820ddc524e983b506d0277295cd3d452b394c`.
 
 ## Citation
 
